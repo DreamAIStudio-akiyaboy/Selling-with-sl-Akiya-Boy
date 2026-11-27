@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reseller Registration</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+        }
+        .container {
+            background: #1e293b;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid #334155;
+        }
+        h2 {
+            text-align: center;
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #fff;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #0284c7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        #resultBox {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #064e3b;
+            border: 1px solid #10b981;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .id-display {
+            font-size: 24px;
+            font-weight: bold;
+            color: #34d399;
+            background: #022c22;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Reseller ලියාපදිංචිය</h2>
+    
+    <form id="regForm">
+        <div class="input-group">
+            <label>සම්පූර්ණ නම</label>
+            <input type="text" id="name" placeholder="ඔබේ නම ඇතුළත් කරන්න" required>
+        </div>
+
+        <div class="input-group">
+            <label>ඊමේල් ලිපිනය</label>
+            <input type="email" id="email" placeholder="example@gmail.com" required>
+        </div>
+
+        <div class="input-group">
+            <label>පාස්වඩ් එකක්</label>
+            <input type="password" id="password" placeholder="පාස්වඩ් එකක් සාදන්න" required>
+        </div>
+
+        <div class="input-group">
+            <label>WhatsApp අංකය</label>
+            <input type="tel" id="whatsapp" placeholder="07XXXXXXXX" required>
+        </div>
+
+        <button type="submit" id="submitBtn">Register වන්න</button>
+    </form>
+
+    <div id="resultBox">
+        <p style="margin:0; font-size:15px;">ලියාපදිංචිය සාර්ථකයි! ඔබගේ ID එක:</p>
+        <div class="id-display" id="generatedId">RES-00000</div>
+        <p style="font-size:13px; color:#a7f3d0;">මෙම ID අංකය සුරක්ෂිතව තබාගන්න.</p>
+    </div>
+</div>
+
+<script>
+    const ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+
+    document.getElementById('regForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.innerText = "ලියාපදිංචි වෙමින් පවතී...";
+
+        const resellerId = "RES-" + Math.floor(10000 + Math.random() * 90000);
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const whatsapp = document.getElementById('whatsapp').value;
+
+        fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                access_key: ACCESS_KEY,
+                subject: "New Reseller Registration - " + resellerId,
+                Reseller_ID: resellerId,
+                Full_Name: name,
+                Email: email,
+                Password: password,
+                WhatsApp: whatsapp
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                document.getElementById('regForm').style.display = 'none';
+                document.getElementById('generatedId').innerText = resellerId;
+                document.getElementById('resultBox').style.display = 'block';
+            } else {
+                alert("දෝෂයක් ඇති විය. Access Key එක හරිදැයි බලන්න.");
+                btn.disabled = false;
+                btn.innerText = "Register වන්න";
+            }
+        })
+        .catch(() => {
+            alert("ඉන්ටර්නෙට් සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.");
+            btn.disabled = false;
+            btn.innerText = "Register වන්න";
+        });
+    });
+</script>
+
+</body>
+</html>
