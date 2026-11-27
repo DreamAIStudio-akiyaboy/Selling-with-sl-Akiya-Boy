@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reseller Registration</title>
+    <title>SL Akiya Boy - Reseller Registration</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -49,6 +49,10 @@
             font-size: 15px;
             box-sizing: border-box;
         }
+        input:focus {
+            outline: none;
+            border-color: #38bdf8;
+        }
         button {
             width: 100%;
             padding: 13px;
@@ -60,6 +64,10 @@
             font-weight: bold;
             cursor: pointer;
             margin-top: 10px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #0369a1;
         }
         #resultBox {
             display: none;
@@ -69,6 +77,12 @@
             border: 1px solid #10b981;
             border-radius: 10px;
             text-align: center;
+        }
+        .welcome-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #6ee7b7;
+            margin-bottom: 10px;
         }
         .id-display {
             font-size: 24px;
@@ -99,11 +113,6 @@
         </div>
 
         <div class="input-group">
-            <label>පාස්වඩ් එකක්</label>
-            <input type="password" id="password" placeholder="පාස්වඩ් එකක් සාදන්න" required>
-        </div>
-
-        <div class="input-group">
             <label>WhatsApp අංකය</label>
             <input type="tel" id="whatsapp" placeholder="07XXXXXXXX" required>
         </div>
@@ -112,6 +121,7 @@
     </form>
 
     <div id="resultBox">
+        <div class="welcome-title">Welcome to SL Akiya Boy</div>
         <p style="margin:0; font-size:15px;">ලියාපදිංචිය සාර්ථකයි! ඔබගේ ID එක:</p>
         <div class="id-display" id="generatedId">RES-00000</div>
         <p style="font-size:13px; color:#a7f3d0;">මෙම ID අංකය සුරක්ෂිතව තබාගන්න.</p>
@@ -131,7 +141,6 @@
         const resellerId = "RES-" + Math.floor(10000 + Math.random() * 90000);
         const name = document.getElementById('name').value;
         const email = document.getElementById('email').value;
-        const password = document.getElementById('password').value;
         const whatsapp = document.getElementById('whatsapp').value;
 
         fetch("https://api.web3forms.com/submit", {
@@ -146,7 +155,6 @@
                 Reseller_ID: resellerId,
                 Full_Name: name,
                 Email: email,
-                Password: password,
                 WhatsApp: whatsapp
             })
         })
